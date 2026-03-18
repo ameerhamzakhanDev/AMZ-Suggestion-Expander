@@ -12,62 +12,58 @@
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
-    height: 0 !important;
-    width: 0 !important;
     pointer-events: none !important;
 }
 
 /* =========================================================
-   CUSTOM EXTENSION DROPDOWN STYLING
+   CUSTOM EXTENSION DROPDOWN STYLING (v3 POWER)
    ========================================================= */
 #ase-custom-container {
-    position: absolute; /* Appended to body, breaks out of Amazon's header */
+    position: absolute;
     background: #ffffff;
     border: 1px solid #ccc;
-    border-top: none;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    z-index: 2147483647 !important; /* Maximum possible z-index */
+    z-index: 2147483647 !important;
     font-family: Arial, sans-serif;
     color: #111;
-    min-width: 800px;
-    display: none; /* Hidden by default */
+    min-width: 1000px; /* Wider for 3 columns */
+    display: none;
 }
 
 .ase-columns {
-    display: flex;
-    flex-direction: row;
-    min-height: 200px;
+    display: grid; /* Use Grid for better column control */
+    grid-template-columns: 300px 1fr 1fr; /* Base | Prefixes | Alphabet */
+    width: 100%;
 }
 
 .ase-col {
-    flex: 1;
     border-right: 1px solid #f0f0f0;
+    max-height: 500px; /* Make columns scrollable */
+    overflow-y: auto;
+    overflow-x: hidden;
 }
-.ase-col.main-col {
-    max-width: 300px;
-}
-.ase-col.empty-col {
-    flex: 2;
-    background: #fdfdfd;
+.ase-col:last-child {
+    border-right: none;
 }
 
 .ase-group-header {
-    padding: 6px 12px;
+    padding: 8px 12px;
     font-weight: bold;
     font-size: 13px;
     border-bottom: 1px solid #eee;
+    position: sticky; /* Header stays visible on scroll */
+    top: 0;
+    background: #f6f6f6;
 }
 .ase-group-header.green {
     background-color: #eaf5e9;
-    color: #000;
 }
 .ase-group-header.gray {
     background-color: #f6f6f6;
-    color: #000;
 }
-
-.ase-list-group {
-    padding-bottom: 10px;
+.ase-group-header.blue {
+    background-color: #e3f2fd; /* Light blue */
+    color: #0d47a1;
 }
 
 .ase-item {
@@ -84,11 +80,13 @@
 .ase-item-text {
     display: flex;
     align-items: center;
+    word-break: break-word;
 }
 .ase-item-icon {
     display: flex;
     align-items: center;
     opacity: 0.7;
+    margin-left: 10px;
 }
 
 /* Footer Styling */
@@ -114,8 +112,36 @@
     cursor: pointer;
     font-weight: bold;
     color: #111;
-    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
 }
 #ase-download-btn:hover {
     background-color: #f7ca00;
 }
+/* Suggestion List Styling
+#ase-suggestion-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+.ase-suggestion-item {
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.ase-suggestion-item:hover {
+    background-color: #f0f0f0;
+}
+.ase-suggestion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.ase-suggestion-text {
+    display: flex;
+    align-items: center;
+    word-break: break-word;
+}
+.ase-suggestion-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+    margin-left: 10px;
+} */
