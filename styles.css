@@ -1,0 +1,121 @@
+/* =========================================================
+   AGGRESSIVE HIDING OF AMAZON'S NATIVE DROPDOWN
+   ========================================================= */
+#nav-flyout-searchAjax,
+#nav-flyout-iss-anchor,
+.autocomplete-results-container,
+.left-pane-results-container,
+.two-pane-results-container,
+#sac-autocomplete-results-container,
+.nav-iss-flyout,
+.s-suggestion-container {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    pointer-events: none !important;
+}
+
+/* =========================================================
+   CUSTOM EXTENSION DROPDOWN STYLING
+   ========================================================= */
+#ase-custom-container {
+    position: absolute; /* Appended to body, breaks out of Amazon's header */
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-top: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    z-index: 2147483647 !important; /* Maximum possible z-index */
+    font-family: Arial, sans-serif;
+    color: #111;
+    min-width: 800px;
+    display: none; /* Hidden by default */
+}
+
+.ase-columns {
+    display: flex;
+    flex-direction: row;
+    min-height: 200px;
+}
+
+.ase-col {
+    flex: 1;
+    border-right: 1px solid #f0f0f0;
+}
+.ase-col.main-col {
+    max-width: 300px;
+}
+.ase-col.empty-col {
+    flex: 2;
+    background: #fdfdfd;
+}
+
+.ase-group-header {
+    padding: 6px 12px;
+    font-weight: bold;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+}
+.ase-group-header.green {
+    background-color: #eaf5e9;
+    color: #000;
+}
+.ase-group-header.gray {
+    background-color: #f6f6f6;
+    color: #000;
+}
+
+.ase-list-group {
+    padding-bottom: 10px;
+}
+
+.ase-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.ase-item:hover {
+    background-color: #f0f0f0;
+}
+.ase-item-text {
+    display: flex;
+    align-items: center;
+}
+.ase-item-icon {
+    display: flex;
+    align-items: center;
+    opacity: 0.7;
+}
+
+/* Footer Styling */
+.ase-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f8f8;
+    border-top: 1px solid #ddd;
+    padding: 8px 15px;
+    font-size: 12px;
+    color: #555;
+}
+.ase-footer-left, .ase-footer-right {
+    display: flex;
+    align-items: center;
+}
+#ase-download-btn {
+    background-color: #ffd814;
+    border: 1px solid #fcd200;
+    border-radius: 3px;
+    padding: 6px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #111;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+#ase-download-btn:hover {
+    background-color: #f7ca00;
+}
